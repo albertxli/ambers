@@ -49,10 +49,10 @@ Standalone CLI, no Python needed. On macOS and Linux:
 curl -LsSf https://raw.githubusercontent.com/albertxli/ambers/main/install.sh | sh
 ```
 
-On Windows:
+On Windows, in PowerShell:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/albertxli/ambers/main/install.ps1 | iex"
+irm https://raw.githubusercontent.com/albertxli/ambers/main/install.ps1 | iex
 ```
 
 This downloads one program of about 5 MB that needs nothing else installed, and puts it on your PATH. Run the same line again to update.

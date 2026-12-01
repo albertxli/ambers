@@ -56,10 +56,10 @@ uvx --from ambers am info file.sav
 curl -LsSf https://raw.githubusercontent.com/albertxli/ambers/main/install.sh | sh
 ```
 
-On Windows:
+On Windows, in PowerShell:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/albertxli/ambers/main/install.ps1 | iex"
+irm https://raw.githubusercontent.com/albertxli/ambers/main/install.ps1 | iex
 ```
 
 The script downloads the program for your machine from the [latest release](https://github.com/albertxli/ambers/releases/latest) and puts `ambers` and `am` in one folder:
@@ -67,7 +67,7 @@ The script downloads the program for your machine from the [latest release](http
 | | macOS and Linux | Windows |
 |---|---|---|
 | Installed to | `~/.local/bin` | `%LOCALAPPDATA%\ambers\bin` |
-| PATH | If the folder is not on it, one line is added to your shell's start-up file (`~/.zshrc` for zsh, the Mac's default; `~/.bashrc` or `~/.profile` otherwise). New terminal windows see it | Added to your user PATH (new terminal windows see it) |
+| PATH | If the folder is not on it, one line is added to your shell's start-up file (`~/.zshrc` for zsh, the Mac's default; `~/.bashrc` or `~/.profile` otherwise). New terminal windows see it | Added to your user PATH (`am` works in that window and in new ones) |
 | Update | Run the same line again | Run the same line again (close any open `am view` first) |
 | Remove | Delete `ambers` and `am` from that folder | Delete the folder |
 

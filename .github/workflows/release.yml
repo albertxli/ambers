@@ -268,6 +268,24 @@ jobs:
           & "$env:RUNNER_TEMP\ambers-bin\am.exe" info tests/data/survey.sav --head 0
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
+      # The way a person runs it: the script's text piped to Invoke-Expression in
+      # Windows PowerShell 5.1 (`irm ... | iex`). Nothing may stay behind in the
+      # window.
+      - name: Install script as text (Windows PowerShell 5.1)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.*)"' | Select-Object -First 1).Matches.Groups[1].Value
+          $env:AMBERS_INSTALL_ARCHIVE = "cli-dist/ambers-$version-${{ matrix.target }}.zip"
+          $env:AMBERS_INSTALL_DIR = "$env:RUNNER_TEMP\ambers-bin-text"
+          $env:AMBERS_NO_MODIFY_PATH = '1'
+          $ErrorActionPreference = 'Continue'
+          Get-Content -Raw ./install.ps1 | Invoke-Expression
+          if ($ErrorActionPreference -ne 'Continue') { throw 'the script changed a setting of the window' }
+          if (Get-Command Fail -ErrorAction SilentlyContinue) { throw 'the script left a function behind' }
+          & "$env:RUNNER_TEMP\ambers-bin-text\am.exe" info tests/data/survey.sav --head 0
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
       - uses: actions/upload-artifact@v4
         with:
           name: cli-${{ matrix.target }}
